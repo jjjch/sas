@@ -1,0 +1,36 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          %let n = 6;
+4
+5          data _NULL_;
+6          	declare hash h (ordered:'a');
+7          	rc=h.definekey('numberOfCorrect');
+8          	rc=h.definedata('numberOfCorrect', 'Frequency');
+9          	rc=h.definedone();
+10         	array a{&n} _temporary_;
+11
+12         	do i=1 to &n;
+13         		a[i]=i;
+14         	end;
+15
+16         	do i=1 to fact(&n);
+17         		call allperm(i, of a[*]);
+18         		numberOfCorrect=0;
+19         		do j=1 to &n;
+20         			if j=a{j} then numberOfCorrect=numberOfCorrect+1;
+21         		end;
+22         		call missing(Frequency);
+23         		rc=h.find();
+24         		Frequency=sum(Frequency, 1);
+25         		rc=h.replace();
+26         	end;
+27         	h.output (dataset: "count_Freq");
+28         run;
+NOTE: The data set WORK.COUNT_FREQ has 6 observations and 2 variables.
+
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

@@ -1,0 +1,57 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          %let n = 7;
+4
+5          data _NULL_;
+6          	declare hash h (ordered:'A');
+7          	rc=h.definekey('max_connect_count');
+8          	rc=h.definedata('max_connect_count', 'Frequency');
+9          	rc=h.definedone();
+10         	array a{&n} _TEMPORARY_;
+11
+12         	do i=1 to &n;
+13         		a[i]=i;
+14         	end;
+15
+16         	do i=1 to fact(&n);
+17         		call allperm(i, of a[*]);
+18         		max_connect_count=0;
+19         		connect_count=0;
+20
+21         		do j=2 to &n;
+22         			c=catx('_', a{j-1}, a{j});
+23
+24         			if c in ('1_2', '1_3', '1_4', '2_3', '2_4', '3_4'
+25         		       , '2_1', '3_1', '4_1', '3_2', '4_2', '4_3') then
+26         				connect_count=connect_count+1;
+27         			else
+28         				connect_count=0;
+29         			max_connect_count=max(max_connect_count, connect_count);
+30         		end;
+31         		call missing(Frequency);
+32         		rc=h.find();
+33         		Frequency=sum(Frequency, 1);
+34         		rc=h.replace();
+35         	end;
+36         	h.output (dataset: "max_connect_count_Freq");
+37         run;
+NOTE: The data set WORK.MAX_CONNECT_COUNT_FREQ has 4 observations and 2 variables.
+
+NOTE: DATA statement used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.16 seconds
+      
+
+38
+39         data _null_;
+40         	myNumber=19*PERM(&n.-4+1, 3) * fact(&n.-4);
+41         	put myNumber=;
+42         run;
+myNumber=2736
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

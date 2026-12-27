@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-27T05:54:02.784893Z",
+  "_captured_run_id": "r_20e353b12c0544f396c6b0fe6f853549",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.MAX_CONNECT_COUNT_FREQ has 4 observations and 2 variables.",
+    "myNumber=2736"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

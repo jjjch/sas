@@ -1,0 +1,17 @@
+{
+  "_captured_at": "2026-12-27T05:54:00.068697Z",
+  "_captured_run_id": "r_08bae9a3cea14ed8b088753eb94117b6",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.COUNT_FREQ has 6 observations and 2 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
