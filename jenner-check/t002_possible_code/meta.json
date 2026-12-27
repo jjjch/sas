@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_possible_code",
+  "source_file": "possibleCode.sas",
+  "source_blob_sha": "52bd9b024c6774c1b81c4941414aa76afab83586",
+  "source_commit": "81659fa6433901abd77b8d5891035b752c4b587b",
+  "notes": "Counts permutations by longest run of adjacent 1-4 values via hash object, then the closed-form PERM/FACT count. Only edit: %let n = 11 reduced to 7 so the permutation loop fits the anonymous-tier time limit."
+}

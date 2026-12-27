@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_count_of_correct",
+  "source_file": "countOfCorrect.sas",
+  "source_blob_sha": "9102ce0f0e2d31805c5afc5ebc81eaf6c663dec5",
+  "source_commit": "81659fa6433901abd77b8d5891035b752c4b587b",
+  "notes": "Counts, over all 720 permutations of 6 coats (CALL ALLPERM + hash object), how many friends get their own coat. Script unmodified."
+}
